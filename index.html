@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLMOS — Premium Uy-Ro'zg'or Buyumlari Do'koni</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#090b10',
+                        card: '#11151f',
+                        gold: '#f59e0b',
+                        emeraldGlow: '#10b981'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #090b10;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        .glass {
+            background: rgba(17, 21, 31, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-gold {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(17, 21, 31, 0.85));
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(245, 158, 11, 0.28);
+        }
+        .diamond-gradient {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-hover {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            border-color: rgba(245, 158, 11, 0.45);
+            box-shadow: 0 20px 40px -15px rgba(245, 158, 11, 0.15);
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #090b10; }
+        ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-black">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-40 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/25 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-gem text-black text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-extrabold tracking-wider diamond-gradient">OLMOS</span>
+                        <p class="text-[11px] text-gray-400 tracking-widest uppercase -mt-1">Uy-ro'zg'or buyumlari</p>
+                    </div>
+                </a>
+
+                <!-- Center Links -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                    <a href="#home" class="hover:text-amber-400 transition">Bosh sahifa</a>
+                    <a href="#catalog" class="hover:text-amber-400 transition">Mahsulotlar</a>
+                    <a href="#features" class="hover:text-amber-400 transition">Afzalliklar</a>
+                    <a href="#contact" class="hover:text-amber-400 transition">Aloqa</a>
+                </div>
+
+                <!-- Right Action: Admin Only -->
+                <div class="flex items-center gap-3">
+                    <button id="adminNavBtn" onclick="handleAdminClick()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-500/50 text-sm font-semibold text-amber-400 transition">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span id="adminBtnText">Admin</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+        <div class="absolute top-20 left-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Text -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-gold text-amber-400 text-xs font-semibold tracking-wide">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>SIFAT VA NAFISLIK UYG'UNLIGI</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+                        Oshxonangiz uchun <span class="diamond-gradient">Olmosdek</span> o'tkir va sifatli buyumlar
+                    </h1>
+                    <p class="text-gray-400 text-base sm:text-lg leading-relaxed max-w-xl">
+                        Professional oshpazlik pichoqlari, zamonaviy oshxona anjomlari va kundalik uy-ro'zg'or buyumlarining eng sara to'plami. Har bir xonadon uchun ishonchli tanlov.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#catalog" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-bold shadow-lg shadow-amber-500/25 transition flex items-center gap-2">
+                            <span>Katalogni ko'rish</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#contact" class="px-7 py-3.5 rounded-xl glass hover:bg-white/10 text-white font-semibold transition">
+                            Do'kon manzili
+                        </a>
+                    </div>
+
+                    <!-- Mini Stats -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
+                        <div>
+                            <p class="text-2xl font-bold text-white">100%</p>
+                            <p class="text-xs text-gray-400">Asl po'lat va sifat</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold text-amber-400">500+</p>
+                            <p class="text-xs text-gray-400">Uy-ro'zg'or turlari</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold text-emerald-400">Hamyonbop</p>
+                            <p class="text-xs text-gray-400">Do'kon narxlari</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Visual -->
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl shadow-black/80 group">
+                        <img src="hero.jpg" 
+                             onerror="this.src='https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=85'"
+                             alt="Olmos Oshxona va Uy-ro'zg'or Buyumlari" 
+                             class="w-full h-[380px] sm:h-[460px] object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#090b10] via-transparent to-transparent"></div>
+                        
+                        <div class="absolute bottom-5 left-5 right-5 glass p-4 rounded-2xl flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
+                                    <i class="fa-solid fa-utensils"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-white">OLMOS Collection 2026</p>
+                                    <p class="text-xs text-gray-400">Zanglamas po'latdan pichoqlar va anjomlar</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 text-xs font-semibold">Yangi kelgan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Control Bar (Visible only when Admin is logged in) -->
+    <section id="adminBar" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+        <div class="glass-gold rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500 text-black flex items-center justify-center font-bold">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white flex items-center gap-2">
+                        Admin Boshqaruv Paneli
+                        <span class="px-2 py-0.5 text-[10px] rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">FAOL</span>
+                    </h3>
+                    <p class="text-xs text-gray-300">Yangi mahsulot qo'shishingiz, narxlarni o'zgartirishingiz yoki o'chirishingiz mumkin.</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+                <button onclick="openProductModal()" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Mahsulot qo'shish</span>
+                </button>
+                <button onclick="logoutAdmin()" class="px-4 py-2.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-400 border border-red-500/30 text-sm font-semibold transition">
+                    <i class="fa-solid fa-right-from-bracket"></i> Chiqish
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <h2 class="text-3xl font-extrabold text-white">Do'kon <span class="text-amber-400">Katalogi</span></h2>
+                <p class="text-gray-400 text-sm mt-1">Barcha mavjud mahsulotlar va ularning narxlari bilan tanishing</p>
+            </div>
+
+            <!-- Search & Category Filters -->
+            <div class="flex flex-col sm:flex-row gap-3">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                    <input type="text" id="searchInput" oninput="renderProducts()" placeholder="Mahsulot qidirish..." 
+                           class="w-full sm:w-64 pl-10 pr-4 py-2.5 rounded-xl glass text-sm text-white placeholder-gray-400 focus:outline-none focus:border-amber-500">
+                </div>
+                <select id="categoryFilter" onchange="renderProducts()" 
+                        class="px-4 py-2.5 rounded-xl glass text-sm text-white focus:outline-none focus:border-amber-500 bg-[#11151f]">
+                    <option value="all">Barcha toifalar</option>
+                    <option value="Pichoqlar">Pichoqlar</option>
+                    <option value="Oshxona anjomlari">Oshxona anjomlari</option>
+                    <option value="Idish-tovoqlar">Idish-tovoqlar</option>
+                    <option value="Uy-ro'zg'or buyumlari">Uy-ro'zg'or buyumlari</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Products injected by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 glass rounded-3xl">
+            <i class="fa-solid fa-box-open text-4xl text-gray-500 mb-3"></i>
+            <h3 class="text-lg font-bold text-gray-300">Mahsulot topilmadi</h3>
+            <p class="text-sm text-gray-500">Qidiruv so'zini o'zgartirib ko'ring yoki Admin paneldan yangi mahsulot qo'shing.</p>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="glass p-6 rounded-2xl">
+                <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">Yuqori Sifat Kafolati</h3>
+                <p class="text-sm text-gray-400">Barcha pichoqlar va oshxona anjomlari zanglamaydigan mustahkam po'latdan tayyorlangan.</p>
+            </div>
+            <div class="glass p-6 rounded-2xl">
+                <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-tags"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">Hamyonbop Narxlar</h3>
+                <p class="text-sm text-gray-400">To'g'ridan-to'g'ri do'kondan birinchi qo'l narxlarda xarid qilish imkoniyati.</p>
+            </div>
+            <div class="glass p-6 rounded-2xl">
+                <div class="w-12 h-12 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">Keng Assortiment</h3>
+                <p class="text-sm text-gray-400">Kundalik ro'zg'or uchun zarur bo'lgan barcha buyumlar bir joyda jamlangan.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="border-t border-white/10 py-10 mt-10 glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-gem text-amber-400 text-xl"></i>
+                <span class="font-extrabold text-lg tracking-wider text-white">OLMOS</span>
+                <span class="text-xs text-gray-500">© 2026 Uy-ro'zg'or buyumlari do'koni</span>
+            </div>
+            <div class="flex items-center gap-6 text-sm text-gray-400">
+                <span><i class="fa-solid fa-phone text-amber-400 mr-1.5"></i> +998 (90) 123-45-67</span>
+                <span><i class="fa-solid fa-location-dot text-amber-400 mr-1.5"></i> O'zbekiston</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- 1. Admin Login Modal -->
+    <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass-gold w-full max-w-md rounded-3xl p-7 relative">
+            <button onclick="closeLoginModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center text-2xl mx-auto mb-3">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white">Admin Kirish</h3>
+                <p class="text-xs text-gray-400 mt-1">Faqat do'kon boshqaruvchisi uchun</p>
+            </div>
+
+            <form onsubmit="submitLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1.5">Login</label>
+                    <input type="text" id="loginUser" required placeholder="Loginni kiriting"
+                           class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1.5">Parol</label>
+                    <input type="password" id="loginPass" required placeholder="Parolni kiriting"
+                           class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <p id="loginError" class="text-red-400 text-xs hidden">Login yoki parol noto'g'ri!</p>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold transition shadow-lg shadow-amber-500/20">
+                    Tizimga kirish
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Add / Edit Product Modal (Admin Only) -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="glass w-full max-w-lg rounded-3xl p-7 relative my-8 border border-amber-500/30">
+            <button onclick="closeProductModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <h3 id="modalTitle" class="text-xl font-bold text-white mb-5 flex items-center gap-2">
+                <i class="fa-solid fa-plus-circle text-amber-400"></i>
+                <span>Yangi mahsulot qo'shish</span>
+            </h3>
+
+            <form onsubmit="saveProduct(event)" class="space-y-4">
+                <input type="hidden" id="editProductId">
+                
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Mahsulot nomi *</label>
+                    <input type="text" id="prodName" required placeholder="Masalan: Professional Oshpaz Pichog'i"
+                           class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white text-sm focus:outline-none focus:border-amber-500">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Narxi (so'm) *</label>
+                        <input type="number" id="prodPrice" required placeholder="150000"
+                               class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Toifa *</label>
+                        <select id="prodCategory" class="w-full px-3 py-2.5 rounded-xl bg-[#0d1017] border border-white/15 text-white text-sm focus:outline-none focus:border-amber-500">
+                            <option value="Pichoqlar">Pichoqlar</option>
+                            <option value="Oshxona anjomlari">Oshxona anjomlari</option>
+                            <option value="Idish-tovoqlar">Idish-tovoqlar</option>
+                            <option value="Uy-ro'zg'or buyumlari">Uy-ro'zg'or buyumlari</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Image Upload or URL -->
+                <div class="p-3.5 rounded-2xl bg-black/40 border border-white/10 space-y-3">
+                    <label class="block text-xs font-semibold text-amber-400">Mahsulot rasmi (Qurilmadan yuklang yoki URL kiriting)</label>
+                    <input type="file" id="prodImageFile" accept="image/*" onchange="previewUploadedImage(event)"
+                           class="block w-full text-xs text-gray-400 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-500/20 file:text-amber-400 hover:file:bg-amber-500/30 cursor-pointer">
+                    
+                    <input type="text" id="prodImageUrl" oninput="previewUrlImage(this.value)" placeholder="Yoki rasm havolasini (URL) joylashtiring..."
+                           class="w-full px-3.5 py-2 rounded-xl bg-black/50 border border-white/10 text-white text-xs focus:outline-none focus:border-amber-500">
+                    
+                    <div id="imagePreviewBox" class="hidden mt-2 relative w-full h-36 rounded-xl overflow-hidden border border-white/10">
+                        <img id="imagePreview" src="" alt="Preview" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Qisqacha tavsif</label>
+                    <textarea id="prodDesc" rows="2" placeholder="Po'lat turi, o'lchami yoki xususiyatlari..."
+                              class="w-full px-4 py-2 rounded-xl bg-black/50 border border-white/15 text-white text-sm focus:outline-none focus:border-amber-500"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold text-sm transition shadow-lg shadow-amber-500/20">
+                    Saqlash
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Image Lightbox Modal (Rasmni kattalashtirib ko'rish uchun) -->
+    <div id="imageViewModal" onclick="closeImageModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4 cursor-zoom-out">
+        <div class="max-w-3xl w-full relative" onclick="event.stopPropagation()">
+            <button onclick="closeImageModal()" class="absolute -top-10 right-0 text-gray-300 hover:text-white text-2xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="fullViewImg" src="" alt="" class="w-full max-h-[75vh] object-contain rounded-2xl border border-white/15">
+            <div class="mt-3 flex items-center justify-between glass px-5 py-3 rounded-xl">
+                <h4 id="fullViewTitle" class="font-bold text-white"></h4>
+                <span id="fullViewPrice" class="font-extrabold text-amber-400"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 glass-gold px-5 py-3 rounded-xl text-sm font-semibold text-white flex items-center gap-2.5 shadow-xl">
+        <i class="fa-solid fa-circle-check text-amber-400"></i>
+        <span id="toastMsg">Xabar</span>
+    </div>
+
+    <script>
+        // --- ADMIN CREDENTIALS ---
+        const ADMIN_LOGIN = "OlmosAdmin";
+        const ADMIN_PASS = "OlmosAdmin";
+
+        // --- INITIAL DEMO PRODUCTS ---
+        const defaultProducts = [
+            {
+                id: 1,
+                name: "Damashq Po'latidan Shef Pichoq",
+                category: "Pichoqlar",
+                price: 280000,
+                image: "https://images.unsplash.com/photo-1593618998160-e34014e67546?auto=format&fit=crop&w=600&q=80",
+                desc: "67 qatlamli zanglamas po'lat, ergonomik yog'och dasta, o'ta o'tkir tig'."
+            },
+            {
+                id: 2,
+                name: "Olmos 6 talik Pichoqlar To'plami",
+                category: "Pichoqlar",
+                price: 450000,
+                image: "https://images.unsplash.com/photo-1566454825481-4e48f80aa4d7?auto=format&fit=crop&w=600&q=80",
+                desc: "Maxsus magnitli yog'och stend va 5 xil o'lchamdagi professional pichoqlar."
+            },
+            {
+                id: 3,
+                name: "Yog'och va Silikon Oshxona Anjomlari",
+                category: "Oshxona anjomlari",
+                price: 165000,
+                image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80",
+                desc: "Issiqqa chidamli silikon va tabiiy bambuk dastali 12 qismli to'plam."
+            },
+            {
+                id: 4,
+                name: "Ziravorlar uchun Shisha Idishlar",
+                category: "Uy-ro'zg'or buyumlari",
+                price: 120000,
+                image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80",
+                desc: "Germetik qopqoqli 6 dona shisha idish va zamonaviy taglik."
+            }
+        ];
+
+        // --- STATE ---
+        let products = JSON.parse(localStorage.getItem('olmos_products')) || defaultProducts;
+        let isAdmin = sessionStorage.getItem('olmos_is_admin') === 'true';
+        let uploadedBase64 = "";
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            updateAdminUI();
+            renderProducts();
+        });
+
+        // --- FORMAT CURRENCY ---
+        function formatPrice(num) {
+            return Number(num).toLocaleString('uz-UZ') + " so'm";
+        }
+
+        // --- TOAST ---
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // --- ADMIN AUTH ---
+        function handleAdminClick() {
+            if (isAdmin) {
+                document.getElementById('adminBar').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                document.getElementById('loginModal').classList.remove('hidden');
+                document.getElementById('loginModal').classList.add('flex');
+            }
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('loginModal').classList.remove('flex');
+            document.getElementById('loginError').classList.add('hidden');
+        }
+
+        function submitLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('loginUser').value.trim();
+            const pass = document.getElementById('loginPass').value.trim();
+
+            if (user === ADMIN_LOGIN && pass === ADMIN_PASS) {
+                isAdmin = true;
+                sessionStorage.setItem('olmos_is_admin', 'true');
+                closeLoginModal();
+                updateAdminUI();
+                renderProducts();
+                showToast("Xush kelibsiz, OlmosAdmin!");
+            } else {
+                document.getElementById('loginError').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdmin = false;
+            sessionStorage.removeItem('olmos_is_admin');
+            updateAdminUI();
+            renderProducts();
+            showToast("Admin rejimidan chiqildi");
+        }
+
+        function updateAdminUI() {
+            const adminBar = document.getElementById('adminBar');
+            const adminBtnText = document.getElementById('adminBtnText');
+            if (isAdmin) {
+                adminBar.classList.remove('hidden');
+                adminBtnText.innerText = "Admin (Faol)";
+            } else {
+                adminBar.classList.add('hidden');
+                adminBtnText.innerText = "Admin";
+            }
+        }
+
+        // --- IMAGE LIGHTBOX ---
+        function openImageModal(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('fullViewImg').src = p.image;
+            document.getElementById('fullViewTitle').innerText = p.name;
+            document.getElementById('fullViewPrice').innerText = formatPrice(p.price);
+            const modal = document.getElementById('imageViewModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeImageModal() {
+            const modal = document.getElementById('imageViewModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // --- RENDER PRODUCTS ---
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const empty = document.getElementById('emptyState');
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const cat = document.getElementById('categoryFilter').value;
+
+            const filtered = products.filter(p => {
+                const matchName = p.name.toLowerCase().includes(search) || (p.desc && p.desc.toLowerCase().includes(search));
+                const matchCat = cat === 'all' || p.category === cat;
+                return matchName && matchCat;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => `
+                <div class="glass rounded-2xl overflow-hidden card-hover flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-56 overflow-hidden bg-black/40 cursor-zoom-in" onclick="openImageModal(${product.id})">
+                            <img src="${product.image || 'https://images.unsplash.com/photo-1593618998160-e34014e67546?auto=format&fit=crop&w=600&q=80'}" 
+                                 alt="${product.name}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-[11px] font-semibold text-amber-400 border border-white/10">
+                                ${product.category}
+                            </span>
+
+                            ${isAdmin ? `
+                                <div class="absolute top-3 right-3 flex gap-1.5" onclick="event.stopPropagation()">
+                                    <button onclick="openProductModal(${product.id})" title="Tahrirlash" class="w-8 h-8 rounded-lg bg-blue-500 hover:bg-blue-400 text-white flex items-center justify-center shadow-lg transition">
+                                        <i class="fa-solid fa-pen text-xs"></i>
+                                    </button>
+                                    <button onclick="deleteProduct(${product.id})" title="O'chirish" class="w-8 h-8 rounded-lg bg-red-500 hover:bg-red-400 text-white flex items-center justify-center shadow-lg transition">
+                                        <i class="fa-solid fa-trash text-xs"></i>
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <div class="p-5">
+                            <h3 class="font-bold text-white text-base line-clamp-1 group-hover:text-amber-400 transition">${product.name}</h3>
+                            <p class="text-xs text-gray-400 mt-1.5 line-clamp-2 min-h-[32px]">${product.desc || "Sifatli uy-ro'zg'or buyumi"}</p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-3 flex items-center justify-between border-t border-white/5">
+                        <div>
+                            <span class="text-[10px] text-gray-500 block">Narxi:</span>
+                            <span class="text-lg font-extrabold text-amber-400">${formatPrice(product.price)}</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[11px] font-medium">
+                            Sotuvda bor
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- ADMIN: ADD / EDIT / DELETE ---
+        function openProductModal(id = null) {
+            if (!isAdmin) return;
+            const modal = document.getElementById('productModal');
+            uploadedBase64 = "";
+            document.getElementById('prodImageFile').value = "";
+
+            if (id) {
+                const p = products.find(item => item.id === id);
+                document.getElementById('modalTitle').innerHTML = `<i class="fa-solid fa-pen text-amber-400"></i> <span>Mahsulotni tahrirlash</span>`;
+                document.getElementById('editProductId').value = p.id;
+                document.getElementById('prodName').value = p.name;
+                document.getElementById('prodPrice').value = p.price;
+                document.getElementById('prodCategory').value = p.category;
+                document.getElementById('prodImageUrl').value = p.image;
+                document.getElementById('prodDesc').value = p.desc || "";
+                previewUrlImage(p.image);
+            } else {
+                document.getElementById('modalTitle').innerHTML = `<i class="fa-solid fa-plus-circle text-amber-400"></i> <span>Yangi mahsulot qo'shish</span>`;
+                document.getElementById('editProductId').value = "";
+                document.getElementById('prodName').value = "";
+                document.getElementById('prodPrice').value = "";
+                document.getElementById('prodImageUrl').value = "";
+                document.getElementById('prodDesc').value = "";
+                document.getElementById('imagePreviewBox').classList.add('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.add('hidden');
+            document.getElementById('productModal').classList.remove('flex');
+        }
+
+        function previewUploadedImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedBase64 = e.target.result;
+                document.getElementById('imagePreview').src = uploadedBase64;
+                document.getElementById('imagePreviewBox').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function previewUrlImage(url) {
+            if (url.trim()) {
+                uploadedBase64 = "";
+                document.getElementById('imagePreview').src = url;
+                document.getElementById('imagePreviewBox').classList.remove('hidden');
+            }
+        }
+
+        function saveProduct(e) {
+            e.preventDefault();
+            const id = document.getElementById('editProductId').value;
+            const name = document.getElementById('prodName').value.trim();
+            const price = Number(document.getElementById('prodPrice').value);
+            const category = document.getElementById('prodCategory').value;
+            const urlImg = document.getElementById('prodImageUrl').value.trim();
+            const desc = document.getElementById('prodDesc').value.trim();
+
+            const finalImage = uploadedBase64 || urlImg || "https://images.unsplash.com/photo-1593618998160-e34014e67546?auto=format&fit=crop&w=600&q=80";
+
+            if (id) {
+                const index = products.findIndex(p => p.id == id);
+                if (index !== -1) {
+                    products[index] = { id: Number(id), name, price, category, image: finalImage, desc };
+                    showToast("Mahsulot yangilandi!");
+                }
+            } else {
+                const newProduct = {
+                    id: Date.now(),
+                    name,
+                    price,
+                    category,
+                    image: finalImage,
+                    desc
+                };
+                products.unshift(newProduct);
+                showToast("Yangi mahsulot qo'shildi!");
+            }
+
+            localStorage.setItem('olmos_products', JSON.stringify(products));
+            closeProductModal();
+            renderProducts();
+        }
+
+        function deleteProduct(id) {
+            if (!isAdmin) return;
+            if (confirm("Ushbu mahsulotni o'chirishni tasdiqlaysizmi?")) {
+                products = products.filter(p => p.id !== id);
+                localStorage.setItem('olmos_products', JSON.stringify(products));
+                renderProducts();
+                showToast("Mahsulot o'chirildi");
+            }
+        }
+    </script>
+</body>
+</html>
